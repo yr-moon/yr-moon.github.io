@@ -33,6 +33,9 @@
 
   *, *::before, *::after { box-sizing: border-box; }
 
+  /* 세로 스크롤바 자리를 항상 확보한다: 탭마다 내용 길이가 달라도 좌측 프로필 구역 폭이 변하지 않는다. */
+  html { overflow-y: scroll; }
+
   body {
     margin: 0;
     background: var(--canvas);
@@ -100,7 +103,10 @@
     font-feature-settings: "ss01", "ss02";
   }
   .profile-role { margin-top: 8px; color: var(--slate); font-size: 14px; line-height: 1.43; letter-spacing: -0.14px; }
-  .profile .actions { margin-top: 24px; }
+  .profile .actions { gap: 8px; margin-top: 24px; }
+  /* 버튼 세 개가 한 줄에 들어가도록 프로필 구역에서는 좌우 여백을 줄인다. */
+  .profile .button { padding-left: 20px; padding-right: 20px; }
+  .profile .button-ghost { padding-left: 18px; padding-right: 18px; }
   .profile .spec { margin-top: 32px; }
   .profile .spec th { width: 96px; padding-right: 16px; }
   .profile .spec td { overflow-wrap: anywhere; }
@@ -295,21 +301,21 @@
     <div class="profile-photo"><img src="images/profile.png" alt="Youngran Moon 프로필 사진"></div>
     <!-- TODO: 이름과 한 줄 소개 -->
     <p class="profile-name">Youngran Moon</p>
-    <p class="profile-role">직무 또는 한 줄 소개</p>
+    <p class="profile-role"></p>
 
     <div class="actions">
-      <!-- TODO: 이메일 주소와 GitHub 주소 -->
-      <a class="button button-primary" href="mailto:you@example.com">Email</a>
-      <a class="button button-ghost" href="https://github.com/yr-moon">GitHub</a>
+      <!-- 이메일 주소와 GitHub 주소는 화면에 적지 않고 이 버튼의 href 안에만 둔다. -->
+      <a class="button button-primary" href="mailto:lilibi4783@gmail.com">E-mail</a>
+      <a class="button button-ghost" href="https://github.com/yr-moon">Github</a>
+      <a class="button button-ghost" href="https://www.linkedin.com/in/youngran-moon-818728243/">LinkedIn</a>
     </div>
 
     <table class="spec">
       <tbody>
-        <tr><th scope="row">하는 일</th><td>Remote Sensing</td></tr>
-        <tr><th scope="row">관심 분야</th><td>Satellite imagery</td></tr>
-        <tr><th scope="row">위치</th><td>Korea of republic</td></tr>
-        <tr><th scope="row">이메일</th><td><a href="mailto:lilibi4783@gmail.com">lilibi4783@gmail.com</a></td></tr>
-        <tr><th scope="row">GitHub</th><td><a href="https://github.com/yr-moon">github.com/yr-moon</a></td></tr>
+        <tr><th scope="row">Work</th><td>Remote Sensing</td></tr>
+        <tr><th scope="row">Field</th><td>Satellite imagery</td></tr>
+        <tr><th scope="row">Toolkit</th><td>Python, JavaScript, HTML / CSS</td></tr>
+        <tr><th scope="row">Location</th><td>Korea of Republic</td></tr>
       </tbody>
     </table>
   </div>
@@ -330,54 +336,14 @@
   <section class="panel" role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0">
     <div class="column">
       <!-- TODO: 이름과 소개 문구 -->
-      <h1 class="hero-display">안녕하세요. 홍길동입니다.</h1>
-      <p class="lead">어떤 일을 하고 무엇에 관심이 있는지, 한두 문장으로 소개를 적습니다.</p>
+      <h1 class="hero-display">Hello,<br> I'm Youngran Moon.</h1>
+      <p class="lead">Analyzing Earth from Space @SI Imaging Services</p>
 
       <div class="body">
-        <p>여기에 조금 더 긴 소개를 적습니다. 지금 하고 있는 일, 지금까지 해 온 일, 요즘 공부하는 주제를 편하게 풀어 쓰면 됩니다.</p>
-        <p>두 번째 문단에는 이 페이지에서 무엇을 볼 수 있는지 적어 두면 좋습니다. Portfolio 탭에는 만든 것들을, Notes 탭에는 공부하며 남긴 기록을 모아 둡니다.</p>
+        <p></p>
       </div>
 
-      <!-- TODO: 항목을 늘리려면 <li class="fact"> 하나를 복사합니다. -->
-      <ul class="facts">
-        <li class="fact">
-          <span class="fact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
-          </span>
-          <span>
-            <span class="fact-label">Field</span>
-            <span class="fact-value">Satellite imagery</span>
-          </span>
-        </li>
-        <li class="fact">
-          <span class="fact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3"/><path d="M16 4h3a1 1 0 0 1 1 1v3"/><path d="M20 16v3a1 1 0 0 1-1 1h-3"/><path d="M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
-          </span>
-          <span>
-            <span class="fact-label">Focus</span>
-            <span class="fact-value">Applications &amp; analysis</span>
-          </span>
-        </li>
-        <li class="fact">
-          <span class="fact-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m14 4-4 16"/></svg>
-          </span>
-          <span>
-            <span class="fact-label">Toolkit</span>
-            <span class="fact-value">Python</span>
-          </span>
-        </li>
-      </ul>
-
-      <div class="section">
-        <h2 class="heading-sm">다루는 것</h2>
-        <ul class="chips">
-          <li class="chip">Python</li>
-          <li class="chip">JavaScript</li>
-          <li class="chip">HTML / CSS</li>
-          <li class="chip">Git</li>
-        </ul>
-      </div>
+      
     </div>
   </section>
 
@@ -385,77 +351,45 @@
   <section class="panel" role="tabpanel" id="panel-portfolio" aria-labelledby="tab-portfolio" tabindex="0" hidden>
     <div class="column">
       <h1 class="display-lg">Portfolio</h1>
-      <p class="lead">직접 만들고 다듬은 프로젝트들입니다.</p>
+      <p class="lead">Coming soon.</p>
+      <div class="body">
+        <p>Projects will be posted here once they are ready.</p>
+      </div>
     </div>
 
-    <!-- TODO: 프로젝트 카드. <article> 하나를 복사해서 늘립니다.
-         이미지를 넣으려면 .project-frame 안의 글자를 <img src="..." alt="..."> 로 바꿉니다. -->
+    <!-- TODO: 프로젝트가 생기면 위의 "준비 중" 문구를 바꾸고, 아래 주석을 풀어 카드를 추가합니다.
+         <article> 하나가 카드 하나입니다. 이미지는 .project-frame 안의 글자를 img 태그로 바꿉니다.
     <div class="grid">
       <article class="project">
         <div class="project-frame">이미지 자리</div>
-        <h2 class="heading-sm">프로젝트 하나</h2>
+        <h2 class="heading-sm">프로젝트 이름</h2>
         <p>무엇을 만들었고 어떤 문제를 풀었는지 두세 줄로 적습니다.</p>
         <ul class="chips">
           <li class="chip">Python</li>
-          <li class="chip">CLI</li>
         </ul>
-        <a class="project-link" href="https://github.com/username/project-one">프로젝트 보기</a>
-      </article>
-
-      <article class="project">
-        <div class="project-frame">이미지 자리</div>
-        <h2 class="heading-sm">프로젝트 둘</h2>
-        <p>무엇을 만들었고 어떤 문제를 풀었는지 두세 줄로 적습니다.</p>
-        <ul class="chips">
-          <li class="chip">JavaScript</li>
-          <li class="chip">Web</li>
-        </ul>
-        <a class="project-link" href="https://github.com/username/project-two">프로젝트 보기</a>
-      </article>
-
-      <article class="project">
-        <div class="project-frame">이미지 자리</div>
-        <h2 class="heading-sm">프로젝트 셋</h2>
-        <p>무엇을 만들었고 어떤 문제를 풀었는지 두세 줄로 적습니다.</p>
-        <ul class="chips">
-          <li class="chip">Data</li>
-          <li class="chip">Visualization</li>
-        </ul>
-        <a class="project-link" href="https://github.com/username/project-three">프로젝트 보기</a>
+        <a class="project-link" href="https://github.com/yr-moon/project-name">프로젝트 보기</a>
       </article>
     </div>
+    -->
   </section>
 
   <!-- Notes -->
   <section class="panel" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" tabindex="0" hidden>
     <div class="column">
       <h1 class="display-lg">Notes</h1>
-      <p class="lead">공부하고 일하면서 남긴 기록입니다.</p>
+      <p class="lead">끄적끄적 기록합니다.</p>
 
-      <!-- TODO: 노트 목록. <li> 하나를 복사해서 위쪽에 새 글을 추가합니다. -->
-      <ul class="notes">
-        <li class="note">
-          <time datetime="2026-12-07">2026년 12월 7일</time>
-          <h2 class="heading-sm"><a href="notes/first-note.html">첫 번째 노트 제목</a></h2>
-          <p>이 노트가 무슨 내용인지 한두 문장으로 요약합니다.</p>
-        </li>
-        <li class="note">
-          <time datetime="2026-11-20">2026년 11월 20일</time>
-          <h2 class="heading-sm"><a href="notes/second-note.html">두 번째 노트 제목</a></h2>
-          <p>이 노트가 무슨 내용인지 한두 문장으로 요약합니다.</p>
-        </li>
-        <li class="note">
-          <time datetime="2026-11-02">2026년 11월 2일</time>
-          <h2 class="heading-sm"><a href="notes/third-note.html">세 번째 노트 제목</a></h2>
-          <p>이 노트가 무슨 내용인지 한두 문장으로 요약합니다.</p>
-        </li>
+      <!-- 노트 목록은 _posts 폴더의 글로 자동으로 채워진다. 여기를 직접 고칠 필요가 없다.
+           새 노트는 _posts/연도-월-일-영문제목.md 파일을 추가하면 된다. -->
+      <ul class="notes" id="notes-list">
+        <li class="note"><p>노트 목록을 불러오는 중입니다.</p></li>
       </ul>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">© 2026 홍길동</footer>
+<footer class="site-footer">© 2026 Youngran Moon</footer>
 
 </div><!-- /.content -->
 </div><!-- /.layout -->
@@ -508,6 +442,66 @@
 
     // 처음 진입: 주소에 탭 이름이 없으면 About.
     select(find(fromHash()) ? fromHash() : DEFAULT_TAB);
+  })();
+
+  // Notes 목록: GitHub Pages가 _posts 폴더의 글로 만든 notes.json 을 불러와 그린다.
+  (function () {
+    var list = document.getElementById('notes-list');
+
+    function showMessage(text) {
+      var item = document.createElement('li');
+      var message = document.createElement('p');
+      item.className = 'note';
+      message.textContent = text;
+      item.appendChild(message);
+      list.replaceChildren(item);
+    }
+
+    function formatDate(iso) {
+      var parts = iso.split('-');
+      return parts[0] + '년 ' + Number(parts[1]) + '월 ' + Number(parts[2]) + '일';
+    }
+
+    function render(notes) {
+      if (!notes.length) {
+        showMessage('아직 작성한 노트가 없습니다.');
+        return;
+      }
+      list.replaceChildren.apply(list, notes.map(function (note) {
+        var item = document.createElement('li');
+        var time = document.createElement('time');
+        var heading = document.createElement('h2');
+        var link = document.createElement('a');
+
+        item.className = 'note';
+        time.dateTime = note.date;
+        time.textContent = formatDate(note.date);
+        heading.className = 'heading-sm';
+        link.href = note.url;
+        link.textContent = note.title;
+        heading.appendChild(link);
+        item.appendChild(time);
+        item.appendChild(heading);
+
+        if (note.summary) {
+          var summary = document.createElement('p');
+          summary.textContent = note.summary;
+          item.appendChild(summary);
+        }
+        return item;
+      }));
+    }
+
+    fetch('notes.json')
+      .then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        return response.json();
+      })
+      .then(render)
+      .catch(function () {
+        // 파일을 브라우저로 바로 열었을 때는 목록을 만들 수 없다.
+        showMessage('노트 목록은 GitHub Pages에 올린 뒤에 표시됩니다.');
+      });
   })();
 </script>
 </body>
